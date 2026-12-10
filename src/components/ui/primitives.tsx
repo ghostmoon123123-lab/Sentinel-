@@ -430,6 +430,9 @@ export function EmptyState({
   );
 }
 
+const isTextual = (c: ReactNode): boolean =>
+  typeof c === 'string' || typeof c === 'number' || (Array.isArray(c) && c.every((x) => typeof x === 'string' || typeof x === 'number'));
+
 export function Callout({
   tone = 'info',
   icon,
@@ -460,7 +463,7 @@ export function Callout({
             {title}
           </Text>
         )}
-        {typeof children === 'string' ? (
+        {isTextual(children) ? (
           <Text variant="footnote" tone="textSecondary">
             {children}
           </Text>

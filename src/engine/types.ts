@@ -87,6 +87,12 @@ export type Assessment = {
   band: Band;
   /** Share of applicable controls that have an answer (0–1). */
   coverage: number;
+  /**
+   * True when the score rests on too little evidence to mean much (few
+   * answered checks, low coverage or a single category). The number is still
+   * shown, but labelled as an early estimate rather than a band.
+   */
+  preliminary: boolean;
   categories: CategoryResult[];
   controls: Control[];
   recommendations: Recommendation[];

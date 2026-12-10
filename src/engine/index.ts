@@ -50,6 +50,10 @@ export const CHECKS: SecurityCheck[] = [accountsCheck, devicesCheck, exposureChe
 export const SEVERITY_RANK: Record<Severity, number> = { critical: 4, high: 3, medium: 2, low: 1, info: 0 };
 const CONFIDENCE_RANK = { high: 2, medium: 1, low: 0 } as const;
 
+/** Below these, the score is labelled an early estimate instead of a band. */
+export const MIN_ASSESSED = 8;
+export const MIN_COVERAGE = 0.3;
+
 export function bandFor(score: number | null): Band {
   if (score === null) return { id: 'none', label: 'Not assessed' };
   if (score >= 85) return { id: 'strong', label: 'Strong' };
@@ -134,10 +138,15 @@ export function assess(ws: WorkspaceData, now = Date.now()): Assessment {
   );
 
   const open = recommendations.filter((r) => r.status === 'open');
+  const assessedCount = applicable.filter((c) => c.status !== 'unknown').length;
+  const scoredCategories = categories.filter((c) => c.score !== null).length;
+  const preliminary = score !== null && (assessedCount < MIN_ASSESSED || coverage < MIN_COVERAGE || scoredCategories < 2);
+  const band = bandFor(score);
   return {
     score,
-    band: bandFor(score),
+    band: preliminary ? { id: 'none', label: 'Early estimate' } : band,
     coverage,
+    preliminary,
     categories,
     controls,
     recommendations,

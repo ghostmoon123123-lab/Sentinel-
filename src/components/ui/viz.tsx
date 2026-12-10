@@ -97,6 +97,7 @@ export function ScoreRing({
 }
 
 /** Horizontal meter for a 0–100 value. */
+/** Horizontal bar. `value` is a percentage (0–100); null renders empty. */
 export function Meter({ value, color, height = 6 }: { value: number | null; color?: string; height?: number }) {
   const colors = useColors();
   const pct = value === null ? 0 : Math.max(0, Math.min(100, value));

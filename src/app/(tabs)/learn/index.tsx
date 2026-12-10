@@ -83,7 +83,7 @@ export default function LearnScreen() {
       </Section>
 
       <Section title="Lessons" caption={`${completedCount} of ${lessons.length} completed`}>
-        <Meter value={completedCount / lessons.length} color={colors.accent} />
+        <Meter value={(completedCount / lessons.length) * 100} color={colors.accent} />
         <ListGroup style={{ marginTop: space.md }}>
           {lessons.map((l, i) => (
             <ListRow

@@ -12,13 +12,18 @@ import { space } from '@/theme';
 export default function WebsiteCheck() {
   const params = useLocalSearchParams<{ url?: string }>();
   const [input, setInput] = useState(params.url ?? '');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(Boolean(params.url));
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<ReputationReport | null>(null);
 
-  const run = async (value = input) => {
+  const run = (value = input) => {
     setBusy(true);
     setError(null);
+    void execute(value);
+  };
+
+  // State is only updated after the network work, never synchronously.
+  const execute = async (value: string) => {
     try {
       const r = await checkWebsite(value);
       setReport(r);
@@ -33,7 +38,7 @@ export default function WebsiteCheck() {
   };
 
   useEffect(() => {
-    if (params.url) void run(params.url);
+    if (params.url) void execute(params.url);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

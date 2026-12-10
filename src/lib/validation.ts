@@ -24,7 +24,6 @@ export function maskEmail(email: string): string {
 
 /** Clamp free text and strip control characters. */
 export function cleanText(raw: string, max = 500): string {
-  // eslint-disable-next-line no-control-regex
   return raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, max);
 }
 

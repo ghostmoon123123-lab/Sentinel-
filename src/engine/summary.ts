@@ -21,7 +21,9 @@ export function postureSummary(a: Assessment, ws: WorkspaceData): { headline: st
     };
   }
   let headline: string;
-  if (critical) headline = `${critical} critical issue${critical === 1 ? '' : 's'} need${critical === 1 ? 's' : ''} attention`;
+  if (a.preliminary && !critical && !high)
+    headline = a.findings.length ? 'Early estimate — a few things to fix' : 'Early estimate — add more to confirm it';
+  else if (critical) headline = `${critical} critical issue${critical === 1 ? '' : 's'} need${critical === 1 ? 's' : ''} attention`;
   else if (high) headline = `${high} important improvement${high === 1 ? '' : 's'} available`;
   else if (a.findings.length) headline = 'Solid foundations, a few improvements left';
   else if (a.coverage < 0.6) headline = 'No issues found in what you’ve assessed so far';

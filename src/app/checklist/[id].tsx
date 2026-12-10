@@ -61,7 +61,7 @@ export default function ChecklistScreen() {
             {pct === null ? 'Not assessed' : `${pct}% in place`}
           </Text>
         </Row>
-        <Meter value={pct === null ? null : pct / 100} />
+        <Meter value={pct} />
       </Card>
 
       <Callout icon="hand" title="You confirm these yourself">

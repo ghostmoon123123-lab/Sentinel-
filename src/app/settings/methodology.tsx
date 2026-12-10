@@ -42,6 +42,7 @@ export default function Methodology() {
             ['3', '“Not sure” is neutral', 'Unanswered checks are worth 0 of 0 points. They don’t lower your score, but they lower coverage — how much of the picture SENTINEL can see.'],
             ['4', 'Categories are weighted', 'Accounts 35%, Devices 25%, Breach exposure 20%, Privacy & preparedness 20%. Categories with no data are left out and the remaining weights are rescaled.'],
             ['5', 'Only real changes move it', 'Lessons, streaks and time in the app never change your score. It moves only when a control changes.'],
+            ['6', 'Little data = early estimate', 'Until at least 8 checks are answered across two or more categories (and 30% coverage), the score is labelled “Early estimate” instead of Strong, Good or Fair.'],
           ].map(([n, t, d]) => (
             <Row key={n} align="flex-start" gap={space.md}>
               <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: colors.accentWash, alignItems: 'center', justifyContent: 'center' }}>
@@ -120,7 +121,7 @@ export default function Methodology() {
                     </Text>
                   </Row>
                   <View style={{ marginTop: space.sm }}>
-                    <Meter value={c.score === null ? null : c.score / 100} color={scoreColor(colors, c.score)} />
+                    <Meter value={c.score} color={scoreColor(colors, c.score)} />
                   </View>
                   <Text variant="caption" tone="accent" style={{ marginTop: space.sm }}>
                     {expanded ? 'Hide controls' : `Show ${controls.length} control${controls.length === 1 ? '' : 's'}`}

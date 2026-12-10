@@ -60,15 +60,20 @@ export function AppLockGate({ children }: { children: ReactNode }) {
 function LockScreen() {
   const colors = useColors();
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(true);
 
-  const unlock = async () => {
+  const unlock = () => {
+    setBusy(true);
+    setError(null);
+    void authenticate();
+  };
+
+  // Only updates state after the system prompt resolves.
+  const authenticate = async () => {
     if (Platform.OS === 'web') {
       useSentinel.getState().setLocked(false);
       return;
     }
-    setBusy(true);
-    setError(null);
     try {
       const result = await LocalAuthentication.authenticateAsync({
         promptMessage: 'Unlock SENTINEL',
@@ -84,7 +89,7 @@ function LockScreen() {
   };
 
   useEffect(() => {
-    void unlock();
+    void authenticate();
   }, []);
 
   return (

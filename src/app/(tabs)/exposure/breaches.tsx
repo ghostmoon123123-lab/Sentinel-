@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 
 import { Button, Callout, Card, Icon, Row, Section, Text } from '@/components/ui';
@@ -22,18 +22,25 @@ export default function BreachFeed() {
   const [refreshing, setRefreshing] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setError(null);
+  const load = async () => {
     try {
-      setItems(await recentBreaches(30));
+      const data = await recentBreaches(30);
+      setItems(data);
+      setError(null);
     } catch (e) {
       setError((e as Error).message || 'Could not load the breach feed.');
     }
-  }, []);
+  };
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let live = true;
+    recentBreaches(30)
+      .then((data) => live && setItems(data))
+      .catch((e: Error) => live && setError(e.message || 'Could not load the breach feed.'));
+    return () => {
+      live = false;
+    };
+  }, []);
 
   return (
     <ScrollView

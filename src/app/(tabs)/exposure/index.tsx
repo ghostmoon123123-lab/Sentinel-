@@ -19,7 +19,6 @@ import {
 import { checklists } from '@/data/checklists';
 import { breachExposesPasswords } from '@/engine/checks/exposure';
 import { relativeTime } from '@/lib/dates';
-import { haptic } from '@/lib/haptics';
 import { isValidEmail, maskEmail } from '@/lib/validation';
 import { useBreachCheck } from '@/services/use-breach-check';
 import { useSentinel, useWorkspace } from '@/store';

@@ -22,9 +22,8 @@ import { controlsFor, deviceKinds, devicePlatforms } from '@/data/catalog';
 import { resolveControl } from '@/engine/checks/devices';
 import { useAssessment } from '@/engine/hooks';
 import { relativeTime } from '@/lib/dates';
-import { haptic } from '@/lib/haptics';
 import { useThisDeviceCheck } from '@/services/use-device-check';
-import { useSentinel, useWorkspace } from '@/store';
+import { useWorkspace } from '@/store';
 import { space, useColors } from '@/theme';
 
 const LOST_DEVICE_STEPS = [

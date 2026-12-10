@@ -230,35 +230,41 @@ export const accountsCheck: SecurityCheck = {
       }
 
       // — Periodic review (only meaningful for important accounts) —
+      // No recorded review is *unknown*, not a failure: the person may well
+      // have reviewed it before adding it to SENTINEL.
       if (a.importance !== 'standard') {
         const reviewId = `acct:${a.id}:review`;
         const age = daysSince(a.lastReviewedAt);
-        const fresh = age !== null && age <= 365;
-        controls.push({ id: reviewId, category: 'accounts', label: 'Reviewed in the last year', entity: a.service, earned: fresh ? w : 0, possible: w, status: fresh ? 'pass' : 'fail', evidence: 'user-reported' });
-        if (!fresh) {
-          recommendations.push({
-            id: `acct:${a.id}:review`,
-            kind: 'finding',
-            category: 'accounts',
-            severity: 'low',
-            title: `Review ${a.service} sign-in activity`,
-            summary: age === null ? 'Not reviewed since you added it to SENTINEL.' : `Last reviewed ${age} days ago.`,
-            explanation:
-              'A yearly look at signed-in devices, connected apps and recent activity catches forgotten sessions and unauthorised access early.',
-            evidence: { source: 'user-reported', detail: age === null ? 'No review recorded.' : `Last review recorded ${age} days ago.` },
-            confidence: 'high',
-            action: {
-              label: 'Mark as reviewed',
-              steps: [
-                'Review signed-in devices and sign out unknown ones.',
-                'Remove connected apps you no longer use.',
-                'Check recent security activity for anything unfamiliar.',
-              ],
-              route,
-            },
-            entity,
-            controlIds: [reviewId],
-          });
+        if (age === null) {
+          controls.push({ id: reviewId, category: 'accounts', label: 'Reviewed in the last year', entity: a.service, earned: 0, possible: 0, status: 'unknown', evidence: 'unavailable' });
+        } else {
+          const fresh = age <= 365;
+          controls.push({ id: reviewId, category: 'accounts', label: 'Reviewed in the last year', entity: a.service, earned: fresh ? w : 0, possible: w, status: fresh ? 'pass' : 'fail', evidence: 'user-reported' });
+          if (!fresh) {
+            recommendations.push({
+              id: `acct:${a.id}:review`,
+              kind: 'finding',
+              category: 'accounts',
+              severity: 'low',
+              title: `Review ${a.service} sign-in activity`,
+              summary: `Last reviewed ${age} days ago.`,
+              explanation:
+                'A yearly look at signed-in devices, connected apps and recent activity catches forgotten sessions and unauthorised access early.',
+              evidence: { source: 'user-reported', detail: `Last review recorded ${age} days ago.` },
+              confidence: 'high',
+              action: {
+                label: 'Mark as reviewed',
+                steps: [
+                  'Review signed-in devices and sign out unknown ones.',
+                  'Remove connected apps you no longer use.',
+                  'Check recent security activity for anything unfamiliar.',
+                ],
+                route,
+              },
+              entity,
+              controlIds: [reviewId],
+            });
+          }
         }
       }
 

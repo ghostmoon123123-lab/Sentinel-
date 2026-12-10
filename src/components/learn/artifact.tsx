@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { Icon, Row, Text } from '@/components/ui';
 import type { Artifact } from '@/data/scenarios';
@@ -111,7 +111,7 @@ export function ArtifactView({ artifact }: { artifact: Artifact }) {
           </Text>
           <View style={{ backgroundColor: colors.fill, borderRadius: radius.md, padding: space.md, flexDirection: 'row', gap: space.sm, alignItems: 'center' }}>
             <Icon name="lock" size={14} color={colors.textSecondary} />
-            <Text variant="callout" selectable style={{ flex: 1, fontFamily: 'Menlo' }}>
+            <Text variant="callout" selectable style={{ flex: 1, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' }}>
               {artifact.url}
             </Text>
           </View>

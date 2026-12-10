@@ -114,7 +114,7 @@ export default function ScenarioScreen() {
         </Text>
       </Row>
       <View style={{ marginTop: space.sm }}>
-        <Meter value={(step + (revealed ? 1 : 0)) / total} color={colors.accent} />
+        <Meter value={((step + (revealed ? 1 : 0)) / total) * 100} color={colors.accent} />
       </View>
 
       <View style={{ marginTop: space.lg }}>

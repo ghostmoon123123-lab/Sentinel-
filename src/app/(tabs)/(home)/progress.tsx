@@ -41,14 +41,15 @@ export default function ProgressScreen() {
   const lessons = Object.keys(ws.learn.completedLessons).length;
   const scenarios = Object.values(ws.learn.scenarioResults);
 
+  const activityLog = ws.activity;
   const grouped = useMemo(() => {
-    const m = new Map<string, typeof ws.activity>();
-    for (const e of ws.activity.slice(0, 60)) {
+    const m = new Map<string, typeof activityLog>();
+    for (const e of activityLog.slice(0, 60)) {
       const k = dayKey(e.at);
       m.set(k, [...(m.get(k) ?? []), e]);
     }
     return [...m.entries()];
-  }, [ws.activity]);
+  }, [activityLog]);
 
   return (
     <Screen>
